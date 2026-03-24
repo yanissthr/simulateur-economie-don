@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simulateur Mécénat — Squash Club Joinville</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: #163d1e;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+  }
+  .card {
+    background: #1e4d2b;
+    border-radius: 20px;
+    padding: 40px 44px;
+    max-width: 680px;
+    width: 100%;
+  }
+  .tag {
+    font-size: 11px;
+    font-weight: 600;
+    color: #7fcf97;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  h1 {
+    font-size: 26px;
+    font-weight: 600;
+    color: #fff;
+    margin-bottom: 6px;
+    line-height: 1.2;
+  }
+  .subtitle {
+    font-size: 13px;
+    color: #7fcf97;
+    margin-bottom: 32px;
+  }
+  .accent-bar {
+    width: 48px; height: 3px;
+    background: #c85529;
+    border-radius: 2px;
+    margin-bottom: 28px;
+  }
+  .slider-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 28px;
+    background: #163d1e;
+    border-radius: 12px;
+    padding: 16px 20px;
+  }
+  .slider-label { font-size: 13px; color: #a8e6b8; min-width: 70px; }
+  input[type=range] {
+    flex: 1;
+    -webkit-appearance: none;
+    height: 4px;
+    background: #3a7a4a;
+    border-radius: 2px;
+    outline: none;
+  }
+  input[type=range]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 20px; height: 20px;
+    background: #c85529;
+    border-radius: 50%;
+    cursor: pointer;
+    border: 3px solid #fff;
+  }
+  .don-val {
+    font-size: 22px;
+    font-weight: 600;
+    color: #fff;
+    min-width: 72px;
+    text-align: right;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .box {
+    background: #2d6e40;
+    border-radius: 12px;
+    padding: 18px 14px;
+    text-align: center;
+  }
+  .box.highlight { background: #c85529; }
+  .box-label {
+    font-size: 11px;
+    color: #a8e6b8;
+    margin-bottom: 10px;
+    line-height: 1.4;
+  }
+  .box.highlight .box-label { color: #f5d0c0; }
+  .box-value {
+    font-size: 30px;
+    font-weight: 600;
+    color: #6ee08a;
+    line-height: 1;
+  }
+  .box.highlight .box-value { color: #fff; }
+  .box-note {
+    font-size: 10px;
+    color: #5aac72;
+    margin-top: 6px;
+  }
+  .box.highlight .box-note { color: #f5d0c0; }
+  .result-bar {
+    background: #163d1e;
+    border-radius: 12px;
+    padding: 18px 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .result-left .rl { font-size: 11px; color: #7fcf97; margin-bottom: 4px; }
+  .result-left .rv { font-size: 14px; color: #a8e6b8; }
+  .result-left .rv span { color: #fff; font-weight: 600; }
+  .result-right { text-align: right; }
+  .result-right .rl { font-size: 11px; color: #7fcf97; margin-bottom: 4px; }
+  .result-right .rv {
+    font-size: 32px;
+    font-weight: 700;
+    color: #fff;
+    line-height: 1;
+  }
+  .result-right .rn { font-size: 10px; color: #5aac72; margin-top: 4px; }
+  .footer {
+    font-size: 11px;
+    color: #3a7a4a;
+    text-align: center;
+    margin-top: 20px;
+    border-top: 1px solid #2d6e40;
+    padding-top: 16px;
+  }
+  .savings-badge {
+    display: inline-block;
+    background: #c85529;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: 20px;
+    margin-top: 8px;
+  }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="tag">Mécénat individuel</div>
+  <h1>Simulateur d'économies</h1>
+  <p class="subtitle">Squash Club Joinville — Adhésion Compétiteur 135 €</p>
+  <div class="accent-bar"></div>
+
+  <div class="slider-row">
+    <span class="slider-label">Mon don</span>
+    <input type="range" id="don" min="50" max="600" step="10" value="260">
+    <span class="don-val" id="don-val">260 €</span>
+  </div>
+
+  <div class="grid">
+    <div class="box">
+      <div class="box-label">État rembourse 66 %</div>
+      <div class="box-value" id="remb">−171 €</div>
+      <div class="box-note">sur vos impôts</div>
+    </div>
+    <div class="box">
+      <div class="box-label">Wallet crédité 25 %</div>
+      <div class="box-value" id="wallet">+65 €</div>
+      <div class="box-note">max 65 € · déduit de l'adhésion</div>
+    </div>
+    <div class="box highlight">
+      <div class="box-label">Coût réel du don</div>
+      <div class="box-value" id="cout">24 €</div>
+      <div class="box-note">de votre poche</div>
+    </div>
+  </div>
+
+  <div class="result-bar">
+    <div class="result-left">
+      <div class="rl">Adhésion Compétiteur</div>
+      <div class="rv">135 € − <span id="wallet2">65 €</span> de wallet = <span id="adhesion">70 €</span></div>
+      <div id="badge-container"></div>
+    </div>
+    <div class="result-right">
+      <div class="rl">Total de votre poche</div>
+      <div class="rv" id="total">94 €</div>
+      <div class="rn">don + adhésion</div>
+    </div>
+  </div>
+
+  <div class="footer">
+    Déplacez le curseur pour simuler votre montant de don · Réduction fiscale calculée sur votre IR · Wallet plafonné à 65 €
+  </div>
+</div>
+<script>
+const slider = document.getElementById('don');
+function update() {
+  const don = parseInt(slider.value);
+  const remb = Math.round(don * 0.66);
+  const wallet = Math.min(Math.round(don * 0.25), 65);
+  const cout = don - remb - wallet;
+  const adhesion = Math.max(135 - wallet, 0);
+  const total = cout + adhesion;
+  const saving = 135 - total;
+  document.getElementById('don-val').textContent = don + ' €';
+  document.getElementById('remb').textContent = '−' + remb + ' €';
+  document.getElementById('wallet').textContent = '+' + wallet + ' €';
+  document.getElementById('wallet2').textContent = wallet + ' €';
+  document.getElementById('cout').textContent = cout + ' €';
+  document.getElementById('adhesion').textContent = adhesion + ' €';
+  document.getElementById('total').textContent = total + ' €';
+  const badge = document.getElementById('badge-container');
+  if (saving > 0) {
+    badge.innerHTML = '<span class="savings-badge">Vous économisez ' + saving + ' € vs adhésion seule</span>';
+  } else {
+    badge.innerHTML = '';
+  }
+}
+slider.addEventListener('input', update);
+update();
+</script>
+</body>
+</html>
